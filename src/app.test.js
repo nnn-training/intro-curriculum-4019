@@ -165,5 +165,13 @@ describe("/schedules/:scheduleId/users/:userId/candidates/:candidateId", () => {
     );
 
     expect(await res.json()).toEqual({ status: "OK", availability: 2 });
+
+    // 練習問題:本当にデータベースに保存されたかどうかの検査
+    const availabilities = await prisma.availability.findMany({// 予定に紐づくすべての出欠データを配列の形で取得
+      where: { scheduleId },
+    });
+      // TODO ここにテストを記述する
+    expect(availabilities.length).toBe(1);// 予定に関連する出欠情報が 1 つあること
+    expect(availabilities[0].availability).toBe(2);// その内容が更新された 2 であること
   });
 });
